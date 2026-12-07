@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Centros de Trabajo</title>
+<style>
+:root {
+  --vino: #691c32;
+  --dorado: #ad8b59;
+  --fondo: #f6f4f0;
+  --texto: #333;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+header {
+  background: var(--dorado);
+  color: white;
+  padding: 20px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+header h2 { margin: 0; font-size: 20px; }
+header span { font-size: 13px; }
+nav {
+  background: white;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid #ddd;
+}
+nav button {
+  border: 0;
+  background: transparent;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: bold;
+  color: #555;
+}
+nav button.active, nav button:hover {
+  background: #f0e7e1;
+  color: var(--vino);
+}
+main { max-width: 1150px; margin: 28px auto; padding: 0 18px; }
+h1 { color: var(--vino); font-size: 25px; }
+.subtitle { color: #777; margin-top: -10px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.card, .panel {
+  background: white;
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 2px 8px #0000000b;
+}
+.card small { color: #777; }
+.card strong { display: block; font-size: 30px; margin-top: 10px; color: var(--vino); }
+.panel { margin-top: 18px; }
+.panel h3 { margin-top: 0; color: var(--vino); }
+.action {
+  background: var(--vino);
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.action:hover { opacity: .9; }
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin: 7px 0 16px;
+  background: white;
+}
+label { font-size: 14px; font-weight: bold; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 12px;
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; }
+th { color: var(--vino); background: #faf8f5; }
+.hidden { display: none; }
+.notice {
+  padding: 12px 15px;
+  background: #fff4dc;
+  border-left: 4px solid var(--dorado);
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+footer { text-align: center; color: #888; padding: 28px; font-size: 12px; }
+@media(max-width:600px) {
+  header { padding: 18px; }
+  nav { padding: 8px; }
+  nav button { padding: 9px; font-size: 12px; }
+  th,td { padding: 8px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>REGISTRO DE CENTROS DE TRABAJO</h2>
+  <span>Sistema de control y seguimiento</span>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('inicio',this)">Inicio</button>
+  <button onclick="showSection('registro',this)">Nuevo registro</button>
+  <button onclick="showSection('consulta',this)">Consultar CT</button>
+  <button onclick="showSection('reportes',this)">Reportes</button>
+</nav>
+
+<main>
+  <section id="inicio">
+    <h1>Panel de seguimiento</h1>
+    <p class="subtitle">Resumen general de Centros de Trabajo</p>
+
+    <div class="stats">
+      <div class="card"><small>Total de centros registrados</small><strong>0</strong></div>
+      <div class="card"><small>Pendientes de revisión</small><strong>0</strong></div>
+      <div class="card"><small>En proceso</small><strong>0</strong></div>
+      <div class="card"><small>Concluidos</small><strong>0</strong></div>
+    </div>
+
+    <div class="panel">
+      <h3>Bienvenida al sistema</h3>
+      <p>Desde este espacio podrás registrar, consultar y dar seguimiento a los Centros de Trabajo.</p>
+      <button class="action" onclick="showSection('registro')">Registrar un Centro de Trabajo</button>
+    </div>
+  </section>
+
+  <section id="registro" class="hidden">
+    <h1>Registro de Centro de Trabajo</h1>
+    <p class="subtitle">Captura los datos generales del establecimiento</p>
+
+    <div class="panel">
+      <form onsubmit="event.preventDefault(); alert('La conexión con la base de datos se configurará en el siguiente paso.');">
+        <div class="form-grid">
+          <div>
+            <label>Nombre del Centro de Trabajo</label>
+            <input required placeholder="Nombre o razón social">
+          </div>
+          <div>
+            <label>RFC</label>
+            <input placeholder="RFC del centro">
+          </div>
+          <div>
+            <label>Entidad federativa</label>
+            <select required>
+              <option value="">Selecciona una entidad</option>
+              <option>Aguascalientes</option><option>Baja California</option>
+              <option>Baja California Sur</option><option>Campeche</option>
+              <option>Chiapas</option><option>Chihuahua</option>
+              <option>Ciudad de México</option><option>Coahuila</option>
+              <option>Colima</option><option>Durango</option>
+              <option>Estado de México</option><option>Guanajuato</option>
+              <option>Guerrero</option><option>Hidalgo</option>
+              <option>Jalisco</option><option>Michoacán</option>
+              <option>Morelos</option><option>Nayarit</option>
+              <option>Nuevo León</option><option>Oaxaca</option>
+              <option>Puebla</option><option>Querétaro</option>
+              <option>Quintana Roo</option><option>San Luis Potosí</option>
+              <option>Sinaloa</option><option>Sonora</option>
+              <option>Tabasco</option><option>Tamaulipas</option>
+              <option>Tlaxcala</option><option>Veracruz</option>
+              <option>Yucatán</option><option>Zacatecas</option>
+            </select>
+          </div>
+          <div>
+            <label>Municipio</label>
+            <input placeholder="Municipio">
+          </div>
+          <div>
+            <label>Nombre del responsable</label>
+            <input placeholder="Nombre completo">
+          </div>
+          <div>
+            <label>Correo electrónico</label>
+            <input type="email" placeholder="correo@ejemplo.com">
+          </div>
+          <div>
+            <label>Fecha de registro</label>
+            <input type="date">
+          </div>
+          <div>
+            <label>Estatus inicial</label>
+            <select>
+              <option>Pendiente de revisión</option>
+              <option>En proceso</option>
+              <option>Concluido</option>
+            </select>
+          </div>
+        </div>
+        <button class="action" type="submit">Guardar registro</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="consulta" class="hidden">
+    <h1>Consultar Centros de Trabajo</h1>
+    <div class="panel">
+      <input placeholder="Buscar por nombre, RFC o entidad..." disabled>
+      <p>Aquí aparecerán los registros guardados y sus opciones de seguimiento.</p>
+    </div>
+  </section>
+
+  <section id="reportes" class="hidden">
+    <h1>Reportes y estadísticas</h1>
+    <div class="panel">
+      <p>Aquí construiremos los reportes por entidad, estatus y fecha de registro.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Plataforma de control y seguimiento de Centros de Trabajo</footer>
+
+<script>
+function showSection(id, button) {
+  document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if (button) button.classList.add('active');
+  else document.querySelectorAll('nav button').forEach(b => {
+    if (b.getAttribute('onclick').includes("'" + id + "'")) b.classList.add('active');
+  });
+}
+</script>
+</body>
+</html>
