@@ -2,247 +2,184 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Registro de Centros de Trabajo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de Centros de Trabajo | FURT 2026</title>
 <style>
-:root {
-  --vino: #691c32;
-  --dorado: #ad8b59;
-  --fondo: #f6f4f0;
-  --texto: #333;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--fondo);
-  color: var(--texto);
-}
-header {
-  background: var(--dorado);
-  color: white;
-  padding: 20px 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-header h2 { margin: 0; font-size: 20px; }
-header span { font-size: 13px; }
-nav {
-  background: white;
-  padding: 12px 24px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  border-bottom: 1px solid #ddd;
-}
-nav button {
-  border: 0;
-  background: transparent;
-  padding: 10px 14px;
-  cursor: pointer;
-  border-radius: 6px;
-  font-weight: bold;
-  color: #555;
-}
-nav button.active, nav button:hover {
-  background: #f0e7e1;
-  color: var(--vino);
-}
-main { max-width: 1150px; margin: 28px auto; padding: 0 18px; }
-h1 { color: var(--vino); font-size: 25px; }
-.subtitle { color: #777; margin-top: -10px; }
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
-  gap: 16px;
-  margin: 24px 0;
-}
-.card, .panel {
-  background: white;
-  border-radius: 10px;
-  padding: 22px;
-  box-shadow: 0 2px 8px #0000000b;
-}
-.card small { color: #777; }
-.card strong { display: block; font-size: 30px; margin-top: 10px; color: var(--vino); }
-.panel { margin-top: 18px; }
-.panel h3 { margin-top: 0; color: var(--vino); }
-.action {
-  background: var(--vino);
-  color: white;
-  border: 0;
-  border-radius: 6px;
-  padding: 12px 18px;
-  cursor: pointer;
-  font-weight: bold;
-}
-.action:hover { opacity: .9; }
-input, select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  margin: 7px 0 16px;
-  background: white;
-}
-label { font-size: 14px; font-weight: bold; }
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 12px;
-}
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; }
-th { color: var(--vino); background: #faf8f5; }
-.hidden { display: none; }
-.notice {
-  padding: 12px 15px;
-  background: #fff4dc;
-  border-left: 4px solid var(--dorado);
-  border-radius: 4px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-footer { text-align: center; color: #888; padding: 28px; font-size: 12px; }
-@media(max-width:600px) {
-  header { padding: 18px; }
-  nav { padding: 8px; }
-  nav button { padding: 9px; font-size: 12px; }
-  th,td { padding: 8px; font-size: 12px; }
-}
+:root{--vino:#691c32;--oro:#ad8b59;--oro-claro:#ead9b2;--fondo:#f5f3ef;--texto:#292929;--muted:#6b7280;--borde:#dedbd5;--blanco:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--oro);color:#fff;padding:18px max(20px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:800;letter-spacing:.2px}.subbrand{font-size:12px;margin-top:5px;opacity:.95}
+.topmeta{display:flex;gap:12px;flex-wrap:wrap}.topmeta label{font-size:11px;color:#fff}.topmeta input{display:block;margin-top:5px;width:145px}
+main{max-width:1120px;margin:28px auto;padding:0 18px 50px}
+h1{color:var(--vino);font-size:26px;margin:0 0 7px}.intro{color:var(--muted);margin:0 0 22px;line-height:1.5}
+.progress{height:8px;background:#e6e1d9;border-radius:20px;overflow:hidden;margin:16px 0 22px}.progress>div{height:100%;width:16.666%;background:var(--vino);transition:width .2s}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.step{border:1px solid var(--borde);background:#fff;color:#555;border-radius:20px;padding:8px 12px;font-size:12px}.step.active{background:var(--vino);border-color:var(--vino);color:#fff}
+.panel{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 3px 12px #00000008}
+.panel h2{font-size:18px;color:var(--vino);margin:0 0 5px}.hint{font-size:13px;color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfcac2;border-radius:7px;background:#fff;color:#222;font:inherit;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid #d9c29b;border-color:var(--oro)}
+input[type=radio],input[type=checkbox]{width:auto;margin:0 7px 0 0;accent-color:var(--vino)}
+.choices{display:flex;gap:10px;flex-wrap:wrap}.choice{display:flex;align-items:center;gap:4px;background:#faf9f7;border:1px solid var(--borde);border-radius:7px;padding:10px 12px;font-size:13px;font-weight:500}
+.choice label{font-weight:500;margin:0}.checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.note{background:#fff7e8;border-left:4px solid var(--oro);padding:11px 13px;border-radius:5px;color:#5b4a30;font-size:12px;line-height:1.5;margin:14px 0}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;border-radius:7px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:14px}
+.primary{background:var(--vino);color:#fff}.secondary{background:#eeeae3;color:#423b32}.primary:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}.section{display:none}.section.active{display:block}
+.required{color:var(--vino)}.small{font-size:12px;color:var(--muted);font-weight:400}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:680px){.grid,.checkgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:16px}.brand{font-size:17px}}
 </style>
 </head>
 <body>
-
 <header>
-  <h2>REGISTRO DE CENTROS DE TRABAJO</h2>
-  <span>Sistema de control y seguimiento</span>
+  <div><div class="brand">REGISTRO DE CENTROS DE TRABAJO</div><div class="subbrand">Formato Único de Registro Territorial · 2026</div></div>
+  <div class="topmeta">
+    <div><label>FOLIO<input id="folio" type="text" placeholder="Se asignará folio"></label></div>
+    <div><label>FECHA<input id="fecha" type="date"></label></div>
+  </div>
 </header>
-
-<nav>
-  <button class="active" onclick="showSection('inicio',this)">Inicio</button>
-  <button onclick="showSection('registro',this)">Nuevo registro</button>
-  <button onclick="showSection('consulta',this)">Consultar CT</button>
-  <button onclick="showSection('reportes',this)">Reportes</button>
-</nav>
-
 <main>
-  <section id="inicio">
-    <h1>Panel de seguimiento</h1>
-    <p class="subtitle">Resumen general de Centros de Trabajo</p>
-
-    <div class="stats">
-      <div class="card"><small>Total de centros registrados</small><strong>0</strong></div>
-      <div class="card"><small>Pendientes de revisión</small><strong>0</strong></div>
-      <div class="card"><small>En proceso</small><strong>0</strong></div>
-      <div class="card"><small>Concluidos</small><strong>0</strong></div>
-    </div>
-
-    <div class="panel">
-      <h3>Bienvenida al sistema</h3>
-      <p>Desde este espacio podrás registrar, consultar y dar seguimiento a los Centros de Trabajo.</p>
-      <button class="action" onclick="showSection('registro')">Registrar un Centro de Trabajo</button>
-    </div>
-  </section>
-
-  <section id="registro" class="hidden">
-    <h1>Registro de Centro de Trabajo</h1>
-    <p class="subtitle">Captura los datos generales del establecimiento</p>
-
-    <div class="panel">
-      <form onsubmit="event.preventDefault(); alert('La conexión con la base de datos se configurará en el siguiente paso.');">
-        <div class="form-grid">
-          <div>
-            <label>Nombre del Centro de Trabajo</label>
-            <input required placeholder="Nombre o razón social">
-          </div>
-          <div>
-            <label>RFC</label>
-            <input placeholder="RFC del centro">
-          </div>
-          <div>
-            <label>Entidad federativa</label>
-            <select required>
-              <option value="">Selecciona una entidad</option>
-              <option>Aguascalientes</option><option>Baja California</option>
-              <option>Baja California Sur</option><option>Campeche</option>
-              <option>Chiapas</option><option>Chihuahua</option>
-              <option>Ciudad de México</option><option>Coahuila</option>
-              <option>Colima</option><option>Durango</option>
-              <option>Estado de México</option><option>Guanajuato</option>
-              <option>Guerrero</option><option>Hidalgo</option>
-              <option>Jalisco</option><option>Michoacán</option>
-              <option>Morelos</option><option>Nayarit</option>
-              <option>Nuevo León</option><option>Oaxaca</option>
-              <option>Puebla</option><option>Querétaro</option>
-              <option>Quintana Roo</option><option>San Luis Potosí</option>
-              <option>Sinaloa</option><option>Sonora</option>
-              <option>Tabasco</option><option>Tamaulipas</option>
-              <option>Tlaxcala</option><option>Veracruz</option>
-              <option>Yucatán</option><option>Zacatecas</option>
-            </select>
-          </div>
-          <div>
-            <label>Municipio</label>
-            <input placeholder="Municipio">
-          </div>
-          <div>
-            <label>Nombre del responsable</label>
-            <input placeholder="Nombre completo">
-          </div>
-          <div>
-            <label>Correo electrónico</label>
-            <input type="email" placeholder="correo@ejemplo.com">
-          </div>
-          <div>
-            <label>Fecha de registro</label>
-            <input type="date">
-          </div>
-          <div>
-            <label>Estatus inicial</label>
-            <select>
-              <option>Pendiente de revisión</option>
-              <option>En proceso</option>
-              <option>Concluido</option>
-            </select>
-          </div>
+  <h1>Registro de Centro de Trabajo</h1>
+  <p class="intro">Captura la información de los apartados 1 al 6 del formato. Los campos marcados con <span class="required">*</span> son obligatorios en esta propuesta digital; los campos opcionales se identifican expresamente.</p>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="steps" id="stepLabels">
+    <span class="step active">1. Datos del CT</span><span class="step">2. Contacto</span><span class="step">3. Trabajadores</span><span class="step">4. Domicilio</span><span class="step">5. Actividad</span><span class="step">6. Documentación</span>
+  </div>
+  <form id="furtForm">
+    <section class="section active" data-step="0">
+      <div class="panel">
+        <h2>1. Datos del Centro de Trabajo</h2><p class="hint">Selecciona el tipo de persona y captura los datos correspondientes.</p>
+        <div class="field full"><label>Tipo de persona <span class="required">*</span></label><div class="choices">
+          <label class="choice"><input type="radio" name="tipo_persona" value="Persona física" required>Persona física</label>
+          <label class="choice"><input type="radio" name="tipo_persona" value="Persona moral">Persona moral</label>
+          <label class="choice"><input type="radio" name="tipo_persona" value="Institución pública">Institución pública</label>
+          <label class="choice"><input type="radio" name="tipo_persona" value="Organización de la sociedad civil">Organización de la sociedad civil</label>
+        </div></div>
+        <div class="grid" style="margin-top:16px">
+          <div class="field"><label>Razón social <span class="small">(opcional)</span></label><input name="razon_social"></div>
+          <div class="field"><label>Nombre comercial <span class="required">*</span></label><input name="nombre_comercial" required></div>
+          <div class="field" id="rfcField"><label>RFC <span class="small">(para persona moral, institución pública y organización de la sociedad civil)</span></label><input name="rfc" maxlength="13" autocomplete="off"></div>
+          <div class="field"><label>CURP del representante o tutor <span class="required">*</span></label><input name="curp_representante" maxlength="18" required autocomplete="off"></div>
+          <div class="field"><label>INE-OCR / Pasaporte</label><input name="ine_ocr_pasaporte"></div>
+          <div class="field"><label>Apellido paterno <span class="required">*</span></label><input name="apellido_paterno" required></div>
+          <div class="field"><label>Apellido materno</label><input name="apellido_materno"></div>
+          <div class="field"><label>Nombre(s) <span class="required">*</span></label><input name="nombres_representante" required></div>
         </div>
-        <button class="action" type="submit">Guardar registro</button>
-      </form>
+      </div>
+    </section>
+    <section class="section" data-step="1">
+      <div class="panel">
+        <h2>2. Contacto</h2><p class="hint">Datos de contacto del Centro de Trabajo.</p>
+        <div class="grid">
+          <div class="field"><label>Teléfono del Centro de Trabajo <span class="small">(opcional)</span></label><input name="telefono_ct" type="tel"></div>
+          <div class="field"><label>Teléfono móvil <span class="required">*</span></label><input name="telefono_movil" type="tel" required></div>
+          <div class="field full"><label>Correo electrónico <span class="required">*</span></label><input name="correo" type="email" required></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" data-step="2">
+      <div class="panel">
+        <h2>3. Número de trabajadores del Centro de Trabajo</h2><p class="hint">Selecciona un rango.</p>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="numero_trabajadores" value="0-5" required>0-5</label>
+          <label class="choice"><input type="radio" name="numero_trabajadores" value="6-10">6-10</label>
+          <label class="choice"><input type="radio" name="numero_trabajadores" value="11-30">11-30</label>
+          <label class="choice"><input type="radio" name="numero_trabajadores" value="31-50">31-50</label>
+          <label class="choice"><input type="radio" name="numero_trabajadores" value="51-100">51-100</label>
+          <label class="choice"><input type="radio" name="numero_trabajadores" value="101-250">101-250</label>
+          <label class="choice"><input type="radio" name="numero_trabajadores" value="250 o más">250 o más</label>
+        </div>
+      </div>
+    </section>
+    <section class="section" data-step="3">
+      <div class="panel">
+        <h2>4. Domicilio del Centro de Trabajo</h2><p class="hint">Indica la ubicación del establecimiento.</p>
+        <div class="grid">
+          <div class="field"><label>Estado <span class="required">*</span></label><select name="estado" required><option value="">Selecciona</option>
+            <option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option><option>Campeche</option><option>Chiapas</option><option>Chihuahua</option><option>Ciudad de México</option><option>Coahuila</option><option>Colima</option><option>Durango</option><option>Estado de México</option><option>Guanajuato</option><option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option><option>Michoacán</option><option>Morelos</option><option>Nayarit</option><option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option><option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option><option>Sinaloa</option><option>Sonora</option><option>Tabasco</option><option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option><option>Yucatán</option><option>Zacatecas</option>
+          </select></div>
+          <div class="field"><label>Municipio <span class="required">*</span></label><input name="municipio" required></div>
+          <div class="field"><label>Código postal <span class="required">*</span></label><input name="cp" inputmode="numeric" maxlength="5" required></div>
+          <div class="field"><label>Calle <span class="required">*</span></label><input name="calle" required></div>
+          <div class="field"><label>Número exterior <span class="required">*</span></label><input name="numero_exterior" required></div>
+          <div class="field"><label>Número interior</label><input name="numero_interior"></div>
+          <div class="field"><label>Colonia <span class="required">*</span></label><input name="colonia" required></div>
+          <div class="field"><label>Referencia</label><input name="referencia"></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" data-step="4">
+      <div class="panel">
+        <h2>5. Tipo de actividad económica del Centro de Trabajo</h2><p class="hint">Selecciona la actividad que corresponda.</p>
+        <div class="checkgrid">
+          <label class="choice"><input type="radio" name="actividad" value="Agricultura, ganadería, pesca, caza y aprovechamiento forestal" required>Agricultura, ganadería, pesca, caza y aprovechamiento forestal</label>
+          <label class="choice"><input type="radio" name="actividad" value="Construcción">Construcción</label>
+          <label class="choice"><input type="radio" name="actividad" value="Industrias manufactureras">Industrias manufactureras</label>
+          <label class="choice"><input type="radio" name="actividad" value="Comercio">Comercio</label>
+          <label class="choice"><input type="radio" name="actividad" value="Correos y almacenamiento">Correos y almacenamiento</label>
+          <label class="choice"><input type="radio" name="actividad" value="Información en medios masivos e industria del cine">Información en medios masivos e industria del cine</label>
+          <label class="choice"><input type="radio" name="actividad" value="Servicios financieros">Servicios financieros</label>
+          <label class="choice"><input type="radio" name="actividad" value="Restaurantes, hospedaje y servicios turísticos">Restaurantes, hospedaje y servicios turísticos</label>
+          <label class="choice"><input type="radio" name="actividad" value="Asociaciones y organizaciones">Asociaciones y organizaciones</label>
+          <label class="choice"><input type="radio" name="actividad" value="Servicios profesionales">Servicios profesionales</label>
+          <label class="choice"><input type="radio" name="actividad" value="Servicios educativos">Servicios educativos</label>
+          <label class="choice"><input type="radio" name="actividad" value="Servicio de salud">Servicio de salud</label>
+          <label class="choice"><input type="radio" name="actividad" value="Cultura y deporte">Cultura y deporte</label>
+          <label class="choice"><input type="radio" name="actividad" value="Reconstrucción">Reconstrucción</label>
+          <label class="choice"><input type="radio" name="actividad" value="Otro">Otro</label>
+        </div>
+        <div id="otroActividad" class="field hidden" style="margin-top:16px"><label>Especifica la actividad</label><input name="actividad_otro"></div>
+      </div>
+    </section>
+    <section class="section" data-step="5">
+      <div class="panel">
+        <h2>6. Documentación</h2><p class="hint">Marca los documentos y evidencias presentados. Los elementos señalados como opcionales se mantienen como tales según el formato.</p>
+        <div class="checkgrid">
+          <label class="choice"><input type="checkbox" name="documentos" value="Identificación oficial (frente y reverso)">Identificación oficial (frente y reverso)</label>
+          <label class="choice"><input type="checkbox" name="documentos" value="Fotografía del solicitante">Fotografía del solicitante</label>
+          <label class="choice"><input type="checkbox" name="documentos" value="Comprobante de domicilio (opcional)">Comprobante de domicilio (opcional)</label>
+          <label class="choice"><input type="checkbox" name="documentos" value="Fotografía del exterior del Centro de Trabajo (opcional)">Fotografía del exterior del Centro de Trabajo (opcional)</label>
+          <label class="choice"><input type="checkbox" name="documentos" value="Fotografía del interior del Centro de Trabajo (opcional)">Fotografía del interior del Centro de Trabajo (opcional)</label>
+        </div>
+        <div class="note">El formato contempla datos del tutor como opcionales. Captúralos únicamente cuando corresponda.</div>
+        <h2 style="font-size:16px;margin-top:20px">Datos del tutor (opcional)</h2>
+        <div class="grid">
+          <div class="field"><label>Apellido paterno</label><input name="tutor_apellido_paterno"></div>
+          <div class="field"><label>Apellido materno</label><input name="tutor_apellido_materno"></div>
+          <div class="field"><label>Nombre(s)</label><input name="tutor_nombres"></div>
+          <div class="field"><label>CURP</label><input name="tutor_curp" maxlength="18"></div>
+        </div>
+        <div class="note"><strong>Importante:</strong> esta versión es una maqueta de captura. Todavía no transmite ni guarda información en una base de datos. No ingreses CURP, RFC, identificaciones ni datos reales hasta que configuremos autenticación, permisos y almacenamiento seguro.</div>
+      </div>
+    </section>
+    <div class="actions">
+      <button type="button" class="secondary" id="prevBtn" disabled>← Anterior</button>
+      <button type="button" class="primary" id="nextBtn">Siguiente →</button>
+      <button type="button" class="primary hidden" id="reviewBtn">Revisar captura</button>
     </div>
-  </section>
-
-  <section id="consulta" class="hidden">
-    <h1>Consultar Centros de Trabajo</h1>
-    <div class="panel">
-      <input placeholder="Buscar por nombre, RFC o entidad..." disabled>
-      <p>Aquí aparecerán los registros guardados y sus opciones de seguimiento.</p>
-    </div>
-  </section>
-
-  <section id="reportes" class="hidden">
-    <h1>Reportes y estadísticas</h1>
-    <div class="panel">
-      <p>Aquí construiremos los reportes por entidad, estatus y fecha de registro.</p>
-    </div>
-  </section>
+  </form>
+  <div id="review" class="panel hidden">
+    <h2>Revisión de captura</h2><p class="hint">Vista preliminar de los datos introducidos en este navegador. Aún no se han enviado ni guardado.</p>
+    <pre id="reviewContent" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px Arial;line-height:1.5"></pre>
+    <button type="button" class="secondary" id="backEdit">Regresar a editar</button>
+  </div>
 </main>
-
-<footer>Plataforma de control y seguimiento de Centros de Trabajo</footer>
-
+<footer>Formato basado en los apartados 1 al 6 del Formato Único de Registro Territorial (Centro de Trabajo), 2026.</footer>
 <script>
-function showSection(id, button) {
-  document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  if (button) button.classList.add('active');
-  else document.querySelectorAll('nav button').forEach(b => {
-    if (b.getAttribute('onclick').includes("'" + id + "'")) b.classList.add('active');
-  });
-}
+let current=0;const sections=[...document.querySelectorAll('.section')],steps=[...document.querySelectorAll('.step')];
+const prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn'),reviewBtn=document.getElementById('reviewBtn');
+function showStep(n){current=n;sections.forEach((s,i)=>s.classList.toggle('active',i===n));steps.forEach((s,i)=>s.classList.toggle('active',i===n));prev.disabled=n===0;next.classList.toggle('hidden',n===5);reviewBtn.classList.toggle('hidden',n!==5);document.getElementById('progressBar').style.width=((n+1)/6*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+function validateSection(){const fields=[...sections[current].querySelectorAll('input,select,textarea')];for(const f of fields){if(f.required&&!f.checkValidity()){f.reportValidity();return false;}}return true;}
+next.addEventListener('click',()=>{if(validateSection())showStep(Math.min(5,current+1));});
+prev.addEventListener('click',()=>showStep(Math.max(0,current-1)));
+document.querySelectorAll('input[name="actividad"]').forEach(x=>x.addEventListener('change',()=>document.getElementById('otroActividad').classList.toggle('hidden',document.querySelector('input[name="actividad"]:checked')?.value!=='Otro')));
+reviewBtn.addEventListener('click',()=>{if(!validateSection())return;const data=new FormData(document.getElementById('furtForm'));const obj={};for(const [k,v] of data.entries()){if(obj[k])obj[k]=[].concat(obj[k],v);else obj[k]=v;}obj.folio=document.getElementById('folio').value;obj.fecha=document.getElementById('fecha').value;document.getElementById('reviewContent').textContent=JSON.stringify(obj,null,2);document.getElementById('review').classList.remove('hidden');document.getElementById('review').scrollIntoView({behavior:'smooth'});});
+document.getElementById('backEdit').addEventListener('click',()=>{document.getElementById('review').classList.add('hidden');showStep(5);});
+document.querySelectorAll('input[name="tipo_persona"]').forEach(x=>x.addEventListener('change',()=>{const t=document.querySelector('input[name="tipo_persona"]:checked').value;const rfc=document.querySelector('[name="rfc"]');rfc.required=t!=='Persona física';}));
+document.getElementById('fecha').value=new Date().toISOString().slice(0,10);
 </script>
 </body>
 </html>
