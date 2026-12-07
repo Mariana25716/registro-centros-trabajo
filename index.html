@@ -43,142 +43,75 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
 </header>
 <main>
   <h1>Registro de Centro de Trabajo</h1>
-  <p class="intro">Captura la información de los apartados 1 al 6 del formato. Los campos marcados con <span class="required">*</span> son obligatorios en esta propuesta digital; los campos opcionales se identifican expresamente.</p>
+  <p class="intro">Completa la información del Centro de Trabajo, la documentación y el plan de actividades. Los campos marcados con <span class="required">*</span> son obligatorios.</p>
   <div class="progress"><div id="progressBar"></div></div>
   <div class="steps" id="stepLabels">
-    <span class="step active">1. Datos del CT</span><span class="step">2. Contacto</span><span class="step">3. Trabajadores</span><span class="step">4. Domicilio</span><span class="step">5. Actividad</span><span class="step">6. Documentación</span>
+    <span class="step active">1. Datos del CT</span><span class="step">2. Documentación</span><span class="step">3. Plan de actividades</span>
   </div>
   <form id="furtForm">
     <section class="section active" data-step="0">
       <div class="panel">
-        <h2>1. Datos del Centro de Trabajo</h2><p class="hint">Selecciona el tipo de persona y captura los datos correspondientes.</p>
-        <div class="field full"><label>Tipo de persona <span class="required">*</span></label><div class="choices">
-          <label class="choice"><input type="radio" name="tipo_persona" value="Persona física" required>Persona física</label>
-          <label class="choice"><input type="radio" name="tipo_persona" value="Persona moral">Persona moral</label>
-          <label class="choice"><input type="radio" name="tipo_persona" value="Institución pública">Institución pública</label>
-          <label class="choice"><input type="radio" name="tipo_persona" value="Organización de la sociedad civil">Organización de la sociedad civil</label>
-        </div></div>
-        <div class="grid" style="margin-top:16px">
-          <div class="field"><label>Razón social <span class="small">(opcional)</span></label><input name="razon_social"></div>
-          <div class="field"><label>Nombre comercial <span class="required">*</span></label><input name="nombre_comercial" required></div>
-          <div class="field" id="rfcField"><label>RFC <span class="small">(para persona moral, institución pública y organización de la sociedad civil)</span></label><input name="rfc" maxlength="13" autocomplete="off"></div>
-          <div class="field"><label>CURP del representante o tutor <span class="required">*</span></label><input name="curp_representante" maxlength="18" required autocomplete="off"></div>
-          <div class="field"><label>INE-OCR / Pasaporte</label><input name="ine_ocr_pasaporte"></div>
-          <div class="field"><label>Apellido paterno <span class="required">*</span></label><input name="apellido_paterno" required></div>
-          <div class="field"><label>Apellido materno</label><input name="apellido_materno"></div>
-          <div class="field"><label>Nombre(s) <span class="required">*</span></label><input name="nombres_representante" required></div>
+        <h2>1. Datos del Centro de Trabajo</h2><p class="hint">Proporciona los datos generales y de contacto.</p>
+        <div class="grid">
+          <div class="field full"><label>Tipo de persona <span class="required">*</span></label><div class="choices">
+            <label class="choice"><input type="radio" name="tipo_persona" value="Persona física" required>Persona física</label>
+            <label class="choice"><input type="radio" name="tipo_persona" value="Persona moral">Persona moral</label>
+          </div></div>
+          <div class="field full"><label>Nombre del Centro de Trabajo <span class="required">*</span></label><input name="nombre_ct" required></div>
+          <div class="field"><label>Apellido paterno del representante <span class="required">*</span></label><input name="apellido_paterno" required></div>
+          <div class="field"><label>Apellido materno del representante <span class="required">*</span></label><input name="apellido_materno" required></div>
+          <div class="field full"><label>Nombre(s) del representante <span class="required">*</span></label><input name="nombres_representante" required></div>
+          <div class="field"><label>Estado (local) <span class="required">*</span></label><select name="estado" required><option value="">Escribe o selecciona...</option><option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option><option>Campeche</option><option>Chiapas</option><option>Chihuahua</option><option>Ciudad de México</option><option>Coahuila</option><option>Colima</option><option>Durango</option><option>Estado de México</option><option>Guanajuato</option><option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option><option>Michoacán</option><option>Morelos</option><option>Nayarit</option><option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option><option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option><option>Sinaloa</option><option>Sonora</option><option>Tabasco</option><option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option><option>Yucatán</option><option>Zacatecas</option></select></div>
+          <div class="field"><label>Municipio (local) <span class="required">*</span></label><input name="municipio" placeholder="Escribe o selecciona..." required></div>
+          <div class="field full"><label>Dirección del CT (calle y colonia) <span class="required">*</span></label><input name="direccion_ct" required></div>
+          <div class="field"><label>Teléfono de contacto <span class="required">*</span></label><input name="telefono" type="tel" required></div>
+          <div class="field"><label>Correo electrónico del Centro de Trabajo <span class="required">*</span></label><input name="correo" type="email" required></div>
+          <div class="field full"><label>Clave de Elector (representante) <span class="required">*</span></label><input name="clave_elector" maxlength="18" minlength="18" required><span class="small">18 caracteres alfanuméricos de la credencial INE.</span></div>
         </div>
       </div>
     </section>
     <section class="section" data-step="1">
       <div class="panel">
-        <h2>2. Contacto</h2><p class="hint">Datos de contacto del Centro de Trabajo.</p>
+        <h2>2. Documentación</h2><p class="hint">Adjunta los archivos solicitados. La fotografía del solicitante debe mostrar el rostro visible, con fondo claro y sin ediciones ni retoques.</p>
         <div class="grid">
-          <div class="field"><label>Teléfono del Centro de Trabajo <span class="small">(opcional)</span></label><input name="telefono_ct" type="tel"></div>
-          <div class="field"><label>Teléfono móvil <span class="required">*</span></label><input name="telefono_movil" type="tel" required></div>
-          <div class="field full"><label>Correo electrónico <span class="required">*</span></label><input name="correo" type="email" required></div>
+          <div class="field full"><label>Fotografía del solicitante <span class="required">*</span></label><input name="foto_solicitante" type="file" accept="image/*" required></div>
+          <div class="field"><label>INE frente (representante) <span class="small">(opcional)</span></label><input name="ine_frente" type="file" accept="image/*,.pdf"></div>
+          <div class="field"><label>INE reverso (representante) <span class="small">(opcional)</span></label><input name="ine_reverso" type="file" accept="image/*,.pdf"></div>
+          <div class="field full"><span class="small">También se acepta credencial para votar, pasaporte o cédula profesional.</span></div>
+          <div class="field full"><label>Fotografía del exterior del Centro de Trabajo <span class="required">*</span></label><input name="foto_exterior" type="file" accept="image/*" required><span class="small">Fotografía clara de la fachada del Centro de Trabajo.</span></div>
         </div>
       </div>
     </section>
     <section class="section" data-step="2">
       <div class="panel">
-        <h2>3. Número de trabajadores del Centro de Trabajo</h2><p class="hint">Selecciona un rango.</p>
-        <div class="choices">
-          <label class="choice"><input type="radio" name="numero_trabajadores" value="0-5" required>0-5</label>
-          <label class="choice"><input type="radio" name="numero_trabajadores" value="6-10">6-10</label>
-          <label class="choice"><input type="radio" name="numero_trabajadores" value="11-30">11-30</label>
-          <label class="choice"><input type="radio" name="numero_trabajadores" value="31-50">31-50</label>
-          <label class="choice"><input type="radio" name="numero_trabajadores" value="51-100">51-100</label>
-          <label class="choice"><input type="radio" name="numero_trabajadores" value="101-250">101-250</label>
-          <label class="choice"><input type="radio" name="numero_trabajadores" value="250 o más">250 o más</label>
-        </div>
-      </div>
-    </section>
-    <section class="section" data-step="3">
-      <div class="panel">
-        <h2>4. Domicilio del Centro de Trabajo</h2><p class="hint">Indica la ubicación del establecimiento.</p>
+        <h2>3. Plan de actividades</h2><p class="hint">Describe las actividades y habilidades que desarrollarán las y los Aprendices.</p>
         <div class="grid">
-          <div class="field"><label>Estado <span class="required">*</span></label><select name="estado" required><option value="">Selecciona</option>
-            <option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option><option>Campeche</option><option>Chiapas</option><option>Chihuahua</option><option>Ciudad de México</option><option>Coahuila</option><option>Colima</option><option>Durango</option><option>Estado de México</option><option>Guanajuato</option><option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option><option>Michoacán</option><option>Morelos</option><option>Nayarit</option><option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option><option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option><option>Sinaloa</option><option>Sonora</option><option>Tabasco</option><option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option><option>Yucatán</option><option>Zacatecas</option>
-          </select></div>
-          <div class="field"><label>Municipio <span class="required">*</span></label><input name="municipio" required></div>
-          <div class="field"><label>Código postal <span class="required">*</span></label><input name="cp" inputmode="numeric" maxlength="5" required></div>
-          <div class="field"><label>Calle <span class="required">*</span></label><input name="calle" required></div>
-          <div class="field"><label>Número exterior <span class="required">*</span></label><input name="numero_exterior" required></div>
-          <div class="field"><label>Número interior</label><input name="numero_interior"></div>
-          <div class="field"><label>Colonia <span class="required">*</span></label><input name="colonia" required></div>
-          <div class="field"><label>Referencia</label><input name="referencia"></div>
+          <div class="field full"><label>Descripción de las actividades que realizarán las y los Aprendices <span class="required">*</span></label><textarea name="descripcion_actividades" rows="4" required></textarea></div>
+          <div class="field full"><label>Habilidades que desarrollarán las y los Aprendices <span class="required">*</span></label><textarea name="habilidades" rows="4" required></textarea></div>
+          <div class="field full"><label>Marca exactamente 5 días <span class="required">*</span></label><div class="choices" id="dias">
+            <label class="choice"><input type="checkbox" name="dias" value="Lunes">Lu</label><label class="choice"><input type="checkbox" name="dias" value="Martes">Ma</label><label class="choice"><input type="checkbox" name="dias" value="Miércoles">Mi</label><label class="choice"><input type="checkbox" name="dias" value="Jueves">Ju</label><label class="choice"><input type="checkbox" name="dias" value="Viernes">Vi</label><label class="choice"><input type="checkbox" name="dias" value="Sábado">Sa</label><label class="choice"><input type="checkbox" name="dias" value="Domingo">Do</label>
+          </div><span class="small" id="diasHelp">Seleccionados: 0 de 5.</span></div>
+          <div class="field"><label>Hora de inicio <span class="required">*</span></label><input name="hora_inicio" type="time" required></div>
+          <div class="field"><label>Hora de fin <span class="required">*</span></label><input name="hora_fin" type="time" required></div>
         </div>
+        <div class="note">Este formato no garantiza ni formaliza la participación en el Programa Jóvenes Construyendo el Futuro; la información se verificará conforme a las Reglas de Operación vigentes.</div>
+        <div class="note"><strong>Importante:</strong> esta versión es una maqueta de captura. Todavía no transmite ni guarda información en una base de datos. Los archivos seleccionados tampoco se envían. No ingreses datos personales reales hasta configurar autenticación, permisos y almacenamiento seguro.</div>
       </div>
     </section>
-    <section class="section" data-step="4">
-      <div class="panel">
-        <h2>5. Tipo de actividad económica del Centro de Trabajo</h2><p class="hint">Selecciona la actividad que corresponda.</p>
-        <div class="checkgrid">
-          <label class="choice"><input type="radio" name="actividad" value="Agricultura, ganadería, pesca, caza y aprovechamiento forestal" required>Agricultura, ganadería, pesca, caza y aprovechamiento forestal</label>
-          <label class="choice"><input type="radio" name="actividad" value="Construcción">Construcción</label>
-          <label class="choice"><input type="radio" name="actividad" value="Industrias manufactureras">Industrias manufactureras</label>
-          <label class="choice"><input type="radio" name="actividad" value="Comercio">Comercio</label>
-          <label class="choice"><input type="radio" name="actividad" value="Correos y almacenamiento">Correos y almacenamiento</label>
-          <label class="choice"><input type="radio" name="actividad" value="Información en medios masivos e industria del cine">Información en medios masivos e industria del cine</label>
-          <label class="choice"><input type="radio" name="actividad" value="Servicios financieros">Servicios financieros</label>
-          <label class="choice"><input type="radio" name="actividad" value="Restaurantes, hospedaje y servicios turísticos">Restaurantes, hospedaje y servicios turísticos</label>
-          <label class="choice"><input type="radio" name="actividad" value="Asociaciones y organizaciones">Asociaciones y organizaciones</label>
-          <label class="choice"><input type="radio" name="actividad" value="Servicios profesionales">Servicios profesionales</label>
-          <label class="choice"><input type="radio" name="actividad" value="Servicios educativos">Servicios educativos</label>
-          <label class="choice"><input type="radio" name="actividad" value="Servicio de salud">Servicio de salud</label>
-          <label class="choice"><input type="radio" name="actividad" value="Cultura y deporte">Cultura y deporte</label>
-          <label class="choice"><input type="radio" name="actividad" value="Reconstrucción">Reconstrucción</label>
-          <label class="choice"><input type="radio" name="actividad" value="Otro">Otro</label>
-        </div>
-        <div id="otroActividad" class="field hidden" style="margin-top:16px"><label>Especifica la actividad</label><input name="actividad_otro"></div>
-      </div>
-    </section>
-    <section class="section" data-step="5">
-      <div class="panel">
-        <h2>6. Documentación</h2><p class="hint">Marca los documentos y evidencias presentados. Los elementos señalados como opcionales se mantienen como tales según el formato.</p>
-        <div class="checkgrid">
-          <label class="choice"><input type="checkbox" name="documentos" value="Identificación oficial (frente y reverso)">Identificación oficial (frente y reverso)</label>
-          <label class="choice"><input type="checkbox" name="documentos" value="Fotografía del solicitante">Fotografía del solicitante</label>
-          <label class="choice"><input type="checkbox" name="documentos" value="Comprobante de domicilio (opcional)">Comprobante de domicilio (opcional)</label>
-          <label class="choice"><input type="checkbox" name="documentos" value="Fotografía del exterior del Centro de Trabajo (opcional)">Fotografía del exterior del Centro de Trabajo (opcional)</label>
-          <label class="choice"><input type="checkbox" name="documentos" value="Fotografía del interior del Centro de Trabajo (opcional)">Fotografía del interior del Centro de Trabajo (opcional)</label>
-        </div>
-        <div class="note">El formato contempla datos del tutor como opcionales. Captúralos únicamente cuando corresponda.</div>
-        <h2 style="font-size:16px;margin-top:20px">Datos del tutor (opcional)</h2>
-        <div class="grid">
-          <div class="field"><label>Apellido paterno</label><input name="tutor_apellido_paterno"></div>
-          <div class="field"><label>Apellido materno</label><input name="tutor_apellido_materno"></div>
-          <div class="field"><label>Nombre(s)</label><input name="tutor_nombres"></div>
-          <div class="field"><label>CURP</label><input name="tutor_curp" maxlength="18"></div>
-        </div>
-        <div class="note"><strong>Importante:</strong> esta versión es una maqueta de captura. Todavía no transmite ni guarda información en una base de datos. No ingreses CURP, RFC, identificaciones ni datos reales hasta que configuremos autenticación, permisos y almacenamiento seguro.</div>
-      </div>
-    </section>
-    <div class="actions">
-      <button type="button" class="secondary" id="prevBtn" disabled>← Anterior</button>
-      <button type="button" class="primary" id="nextBtn">Siguiente →</button>
-      <button type="button" class="primary hidden" id="reviewBtn">Revisar captura</button>
-    </div>
+    <div class="actions"><button type="button" class="secondary" id="prevBtn" disabled>← Anterior</button><button type="button" class="primary" id="nextBtn">Siguiente →</button><button type="button" class="primary hidden" id="reviewBtn">Revisar captura</button></div>
   </form>
-  <div id="review" class="panel hidden">
-    <h2>Revisión de captura</h2><p class="hint">Vista preliminar de los datos introducidos en este navegador. Aún no se han enviado ni guardado.</p>
-    <pre id="reviewContent" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px Arial;line-height:1.5"></pre>
-    <button type="button" class="secondary" id="backEdit">Regresar a editar</button>
-  </div>
+  <div id="review" class="panel hidden"><h2>Revisión de captura</h2><p class="hint">Vista preliminar de los datos introducidos. Aún no se han enviado ni guardado.</p><pre id="reviewContent" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px Arial;line-height:1.5"></pre><button type="button" class="secondary" id="backEdit">Regresar a editar</button></div>
 </main>
-<footer>Formato basado en los apartados 1 al 6 del Formato Único de Registro Territorial (Centro de Trabajo), 2026.</footer>
+<footer>FURT - Centro de Trabajo · Versión de captura preliminar.</footer>
 <script>
 let current=0;const sections=[...document.querySelectorAll('.section')],steps=[...document.querySelectorAll('.step')];
 const prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn'),reviewBtn=document.getElementById('reviewBtn');
-function showStep(n){current=n;sections.forEach((s,i)=>s.classList.toggle('active',i===n));steps.forEach((s,i)=>s.classList.toggle('active',i===n));prev.disabled=n===0;next.classList.toggle('hidden',n===5);reviewBtn.classList.toggle('hidden',n!==5);document.getElementById('progressBar').style.width=((n+1)/6*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
-function validateSection(){const fields=[...sections[current].querySelectorAll('input,select,textarea')];for(const f of fields){if(f.required&&!f.checkValidity()){f.reportValidity();return false;}}return true;}
-next.addEventListener('click',()=>{if(validateSection())showStep(Math.min(5,current+1));});
-prev.addEventListener('click',()=>showStep(Math.max(0,current-1)));
-document.querySelectorAll('input[name="actividad"]').forEach(x=>x.addEventListener('change',()=>document.getElementById('otroActividad').classList.toggle('hidden',document.querySelector('input[name="actividad"]:checked')?.value!=='Otro')));
-reviewBtn.addEventListener('click',()=>{if(!validateSection())return;const data=new FormData(document.getElementById('furtForm'));const obj={};for(const [k,v] of data.entries()){if(obj[k])obj[k]=[].concat(obj[k],v);else obj[k]=v;}obj.folio=document.getElementById('folio').value;obj.fecha=document.getElementById('fecha').value;document.getElementById('reviewContent').textContent=JSON.stringify(obj,null,2);document.getElementById('review').classList.remove('hidden');document.getElementById('review').scrollIntoView({behavior:'smooth'});});
-document.getElementById('backEdit').addEventListener('click',()=>{document.getElementById('review').classList.add('hidden');showStep(5);});
-document.querySelectorAll('input[name="tipo_persona"]').forEach(x=>x.addEventListener('change',()=>{const t=document.querySelector('input[name="tipo_persona"]:checked').value;const rfc=document.querySelector('[name="rfc"]');rfc.required=t!=='Persona física';}));
+function showStep(n){current=n;sections.forEach((s,i)=>s.classList.toggle('active',i===n));steps.forEach((s,i)=>s.classList.toggle('active',i===n));prev.disabled=n===0;next.classList.toggle('hidden',n===2);reviewBtn.classList.toggle('hidden',n!==2);document.getElementById('progressBar').style.width=((n+1)/3*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+function validateSection(){const fields=[...sections[current].querySelectorAll('input,select,textarea')];for(const f of fields){if(f.type==='file' && f.required && !f.files.length){f.reportValidity();return false;}if(f.required&&f.type!=='file'&&!f.checkValidity()){f.reportValidity();return false;}}if(current===2){const count=document.querySelectorAll('input[name="dias"]:checked').length;if(count!==5){alert('Selecciona exactamente 5 días.');return false;}}return true;}
+next.addEventListener('click',()=>{if(validateSection())showStep(Math.min(2,current+1));});prev.addEventListener('click',()=>showStep(Math.max(0,current-1)));
+document.querySelectorAll('input[name="dias"]').forEach(x=>x.addEventListener('change',()=>{const chosen=[...document.querySelectorAll('input[name="dias"]:checked')];if(chosen.length>5)x.checked=false;document.getElementById('diasHelp').textContent='Seleccionados: '+document.querySelectorAll('input[name="dias"]:checked').length+' de 5.';}));
+reviewBtn.addEventListener('click',()=>{if(!validateSection())return;const form=document.getElementById('furtForm'),data=new FormData(form),obj={};for(const [k,v] of data.entries()){if(v instanceof File){if(v.name)obj[k]=v.name;continue;}if(obj[k])obj[k]=[].concat(obj[k],v);else obj[k]=v;}document.getElementById('reviewContent').textContent=JSON.stringify(obj,null,2);document.getElementById('review').classList.remove('hidden');document.getElementById('review').scrollIntoView({behavior:'smooth'});});
+document.getElementById('backEdit').addEventListener('click',()=>{document.getElementById('review').classList.add('hidden');showStep(2);});
 document.getElementById('fecha').value=new Date().toISOString().slice(0,10);
 </script>
 </body>
