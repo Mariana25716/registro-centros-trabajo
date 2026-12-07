@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de administración | Registro de Centros de Trabajo</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--vino:#691c32;--oro:#ad8b59;--fondo:#f5f3ef;--texto:#292929;--muted:#6b7280;--borde:#dedbd5;--blanco:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--oro);color:#fff;padding:18px max(20px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:800}.subbrand{font-size:12px;margin-top:5px}
+main{max-width:1180px;margin:28px auto;padding:0 18px 50px}
+h1{font-size:26px;color:var(--vino);margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.panel,.record{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 3px 12px #00000008}
+h2{font-size:18px;color:var(--vino);margin:0 0 8px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input{width:100%;padding:11px 12px;border:1px solid #cfcac2;border-radius:7px;font:inherit;font-size:14px}
+button,.btn{border:0;border-radius:7px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+.primary{background:var(--vino);color:#fff}.secondary{background:#eeeae3;color:#423b32}
+button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}.toolbar input{max-width:440px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.meta{font-size:13px;line-height:1.6}.meta strong{color:#44333a}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#f4ead9;color:#604b2e;font-size:11px;font-weight:700}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+.doc{border:1px solid var(--borde);border-radius:9px;padding:10px;background:#fcfbf9;min-width:0}
+.doc img{width:100%;height:180px;object-fit:contain;background:#f0efec;border-radius:6px}
+.doc .docname{font-size:12px;font-weight:700;margin:7px 0;overflow-wrap:anywhere}
+.doc a{font-size:12px;color:var(--vino);font-weight:700}
+.error{color:#9b1c31;background:#fff0f1;border-left:4px solid #b4233c;padding:10px 12px;border-radius:5px;font-size:13px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.panel,.record{padding:15px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">REGISTRO DE CENTROS DE TRABAJO</div><div class="subbrand">Panel de administración · Consulta de solicitudes</div></div>
+  <div class="row"><a class="btn secondary" href="./">Ir al formulario</a><button id="logoutBtn" class="secondary hidden">Cerrar sesión</button></div>
+</header>
+<main>
+  <section id="loginPanel" class="panel" style="max-width:480px;margin:36px auto">
+    <h1>Acceso administrativo</h1>
+    <p class="muted">Inicia sesión con la cuenta autorizada para consultar registros y documentos.</p>
+    <form id="loginForm">
+      <label for="email">Correo electrónico</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Contraseña</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <p id="loginError" class="error hidden"></p>
+      <div style="margin-top:16px"><button id="loginBtn" class="primary" type="submit">Iniciar sesión</button></div>
+    </form>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <h1>Solicitudes registradas</h1>
+    <p class="muted">Consulta los datos y los documentos vinculados a cada Centro de Trabajo.</p>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Buscar por centro, representante, estado o municipio…">
+      <button id="refreshBtn" class="secondary">Actualizar</button>
+      <span id="count" class="badge">0 registros</span>
+    </div>
+    <p id="loadError" class="error hidden"></p>
+    <div id="records"><div class="empty">Cargando registros…</div></div>
+  </section>
+</main>
+<footer>FURT · Panel de administración 2026</footer>
+
+<script>
+const SUPABASE_URL = 'https://fyqbfkeufppetftxtasg.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fJ2h2fpJazciKqSViW5Vww_pePPK9Ad';
+const BUCKET = 'documentos-centros-trabajo';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const loginPanel = document.getElementById('loginPanel');
+const dashboard = document.getElementById('dashboard');
+const loginError = document.getElementById('loginError');
+const loadError = document.getElementById('loadError');
+const recordsBox = document.getElementById('records');
+const logoutBtn = document.getElementById('logoutBtn');
+let allRecords = [];
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[ch]));
+}
+function showDashboard() {
+  loginPanel.classList.add('hidden');
+  dashboard.classList.remove('hidden');
+  logoutBtn.classList.remove('hidden');
+  loadRecords();
+}
+function showLogin() {
+  dashboard.classList.add('hidden');
+  loginPanel.classList.remove('hidden');
+  logoutBtn.classList.add('hidden');
+}
+function dateLabel(value) {
+  if (!value) return 'Sin fecha';
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? value : d.toLocaleString('es-MX');
+}
+function displayValue(value) {
+  if (Array.isArray(value)) return value.join(', ');
+  return value || 'No proporcionado';
+}
+async function signedUrl(path) {
+  if (!path) return null;
+  const { data, error } = await supabaseClient.storage.from(BUCKET).createSignedUrl(path, 3600);
+  if (error) {
+    console.warn('No se pudo generar enlace temporal:', path, error.message);
+    return null;
+  }
+  return data?.signedUrl || null;
+}
+async function documentCard(label, path) {
+  if (!path) return `<div class="doc"><div class="docname">${esc(label)}</div><span class="muted">Sin archivo adjunto</span></div>`;
+  const url = await signedUrl(path);
+  if (!url) return `<div class="doc"><div class="docname">${esc(label)}</div><span class="muted">No fue posible abrir el archivo</span></div>`;
+  const isPdf = /\.pdf($|\?)/i.test(path);
+  const preview = isPdf
+    ? `<div style="height:180px;display:grid;place-items:center;background:#f0efec;border-radius:6px;color:#6b273c;font-weight:700">Documento PDF</div>`
+    : `<img src="${esc(url)}" alt="${esc(label)}" loading="lazy">`;
+  return `<div class="doc">${preview}<div class="docname">${esc(label)}</div><a href="${esc(url)}" target="_blank" rel="noopener">Abrir ${isPdf ? 'PDF' : 'imagen'}</a></div>`;
+}
+async function recordCard(r) {
+  const docs = await Promise.all([
+    documentCard('Fotografía del solicitante', r.fotografia_solicitante),
+    documentCard('INE · Frente', r.ine_frente),
+    documentCard('INE · Reverso', r.ine_reverso),
+    documentCard('Fotografía exterior del CT', r.fotografia_exterior_ct)
+  ]);
+  const nombre = [r.nombres_representante, r.apellido_paterno_representante, r.apellido_materno_representante].filter(Boolean).join(' ');
+  return `<article class="record">
+    <div class="row between">
+      <div><h2>${esc(r.nombre_centro_trabajo || 'Centro de Trabajo sin nombre')}</h2><span class="badge">Registro #${esc(r.id)}</span></div>
+      <span class="muted">${esc(dateLabel(r.created_at))}</span>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="meta"><strong>Representante:</strong> ${esc(nombre || 'No proporcionado')}<br>
+      <strong>Tipo de persona:</strong> ${esc(displayValue(r.tipo_persona))}<br>
+      <strong>Teléfono:</strong> ${esc(displayValue(r.telefono_contacto))}<br>
+      <strong>Correo:</strong> ${esc(displayValue(r.correo_electronico))}</div>
+      <div class="meta"><strong>Ubicación:</strong> ${esc([r.municipio,r.estado].filter(Boolean).join(', ') || 'No proporcionada')}<br>
+      <strong>Dirección:</strong> ${esc(displayValue(r.direccion))}<br>
+      <strong>Plan:</strong> ${esc(displayValue(r.dias_actividad))}<br>
+      <strong>Horario:</strong> ${esc(displayValue(r.hora_inicio))} – ${esc(displayValue(r.hora_fin))}</div>
+    </div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--vino);font-weight:700">Ver plan de actividades</summary>
+      <div class="meta" style="margin-top:10px"><strong>Actividades:</strong><br>${esc(displayValue(r.descripcion_actividades))}<br><br><strong>Habilidades:</strong><br>${esc(displayValue(r.habilidades))}</div>
+    </details>
+    <h3 style="font-size:14px;color:var(--vino);margin:18px 0 8px">Documentos de este registro</h3>
+    <div class="docs">${docs.join('')}</div>
+  </article>`;
+}
+function applySearch() {
+  const q = document.getElementById('search').value.trim().toLocaleLowerCase('es-MX');
+  const filtered = allRecords.filter(r => [
+    r.nombre_centro_trabajo, r.nombres_representante, r.apellido_paterno_representante,
+    r.apellido_materno_representante, r.estado, r.municipio, r.correo_electronico, r.id
+  ].join(' ').toLocaleLowerCase('es-MX').includes(q));
+  document.getElementById('count').textContent = `${filtered.length} registro${filtered.length===1?'':'s'}`;
+  renderRecords(filtered);
+}
+async function renderRecords(records) {
+  if (!records.length) {
+    recordsBox.innerHTML = '<div class="panel empty">No hay registros que coincidan con la búsqueda.</div>';
+    return;
+  }
+  recordsBox.innerHTML = '<div class="panel empty">Preparando datos y documentos…</div>';
+  const cards = await Promise.all(records.map(recordCard));
+  recordsBox.innerHTML = cards.join('');
+}
+async function loadRecords() {
+  loadError.classList.add('hidden');
+  recordsBox.innerHTML = '<div class="panel empty">Cargando registros…</div>';
+  const { data, error } = await supabaseClient.from('centros_trabajo')
+    .select('*').order('created_at', {ascending:false});
+  if (error) {
+    loadError.textContent = 'No se pudieron consultar los registros: ' + error.message;
+    loadError.classList.remove('hidden');
+    recordsBox.innerHTML = '';
+    return;
+  }
+  allRecords = data || [];
+  applySearch();
+}
+document.getElementById('loginForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true;
+  loginError.classList.add('hidden');
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: document.getElementById('email').value.trim(),
+    password: document.getElementById('password').value
+  });
+  btn.disabled = false;
+  if (error) {
+    loginError.textContent = 'No se pudo iniciar sesión: ' + error.message;
+    loginError.classList.remove('hidden');
+    return;
+  }
+  showDashboard();
+});
+logoutBtn.addEventListener('click', async () => {
+  await supabaseClient.auth.signOut();
+  allRecords = [];
+  showLogin();
+});
+document.getElementById('refreshBtn').addEventListener('click', loadRecords);
+document.getElementById('search').addEventListener('input', applySearch);
+
+supabaseClient.auth.getSession().then(({data}) => {
+  if (data.session) showDashboard();
+});
+</script>
+</body>
+</html>
