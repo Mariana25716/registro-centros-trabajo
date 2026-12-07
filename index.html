@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Registro de Centros de Trabajo | FURT 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--vino:#691c32;--oro:#ad8b59;--oro-claro:#ead9b2;--fondo:#f5f3ef;--texto:#292929;--muted:#6b7280;--borde:#dedbd5;--blanco:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);font-family:Arial,Helvetica,sans-serif}
@@ -95,24 +96,187 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
           <div class="field"><label>Hora de fin <span class="required">*</span></label><input name="hora_fin" type="time" required></div>
         </div>
         <div class="note">Este formato no garantiza ni formaliza la participación en el Programa Jóvenes Construyendo el Futuro; la información se verificará conforme a las Reglas de Operación vigentes.</div>
-        <div class="note"><strong>Importante:</strong> esta versión es una maqueta de captura. Todavía no transmite ni guarda información en una base de datos. Los archivos seleccionados tampoco se envían. No ingreses datos personales reales hasta configurar autenticación, permisos y almacenamiento seguro.</div>
+        <div class="note"><strong>Importante:</strong> al enviar, los datos se registrarán en la plataforma y los archivos se guardarán en el almacenamiento privado configurado. No cierres esta ventana hasta recibir la confirmación.</div>
+        <p id="sendStatus" class="hint" role="status" aria-live="polite"></p>
       </div>
     </section>
-    <div class="actions"><button type="button" class="secondary" id="prevBtn" disabled>← Anterior</button><button type="button" class="primary" id="nextBtn">Siguiente →</button><button type="button" class="primary hidden" id="reviewBtn">Revisar captura</button></div>
+    <div class="actions"><button type="button" class="secondary" id="prevBtn" disabled>← Anterior</button><button type="button" class="primary" id="nextBtn">Siguiente →</button><button type="button" class="primary hidden" id="reviewBtn">Enviar registro</button></div>
   </form>
-  <div id="review" class="panel hidden"><h2>Revisión de captura</h2><p class="hint">Vista preliminar de los datos introducidos. Aún no se han enviado ni guardado.</p><pre id="reviewContent" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px Arial;line-height:1.5"></pre><button type="button" class="secondary" id="backEdit">Regresar a editar</button></div>
+  <div id="review" class="panel hidden" role="status" aria-live="polite">
+    <h2 id="resultTitle">Estado del registro</h2>
+    <p id="reviewContent" class="hint"></p>
+    <button type="button" class="secondary" id="backEdit">Regresar al formulario</button>
+  </div>
 </main>
-<footer>FURT - Centro de Trabajo · Versión de captura preliminar.</footer>
+<footer>FURT - Centro de Trabajo · Registro electrónico 2026.</footer>
 <script>
-let current=0;const sections=[...document.querySelectorAll('.section')],steps=[...document.querySelectorAll('.step')];
-const prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn'),reviewBtn=document.getElementById('reviewBtn');
-function showStep(n){current=n;sections.forEach((s,i)=>s.classList.toggle('active',i===n));steps.forEach((s,i)=>s.classList.toggle('active',i===n));prev.disabled=n===0;next.classList.toggle('hidden',n===2);reviewBtn.classList.toggle('hidden',n!==2);document.getElementById('progressBar').style.width=((n+1)/3*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
-function validateSection(){const fields=[...sections[current].querySelectorAll('input,select,textarea')];for(const f of fields){if(f.type==='file' && f.required && !f.files.length){f.reportValidity();return false;}if(f.required&&f.type!=='file'&&!f.checkValidity()){f.reportValidity();return false;}}if(current===2){const count=document.querySelectorAll('input[name="dias"]:checked').length;if(count!==5){alert('Selecciona exactamente 5 días.');return false;}}return true;}
-next.addEventListener('click',()=>{if(validateSection())showStep(Math.min(2,current+1));});prev.addEventListener('click',()=>showStep(Math.max(0,current-1)));
-document.querySelectorAll('input[name="dias"]').forEach(x=>x.addEventListener('change',()=>{const chosen=[...document.querySelectorAll('input[name="dias"]:checked')];if(chosen.length>5)x.checked=false;document.getElementById('diasHelp').textContent='Seleccionados: '+document.querySelectorAll('input[name="dias"]:checked').length+' de 5.';}));
-reviewBtn.addEventListener('click',()=>{if(!validateSection())return;const form=document.getElementById('furtForm'),data=new FormData(form),obj={};for(const [k,v] of data.entries()){if(v instanceof File){if(v.name)obj[k]=v.name;continue;}if(obj[k])obj[k]=[].concat(obj[k],v);else obj[k]=v;}document.getElementById('reviewContent').textContent=JSON.stringify(obj,null,2);document.getElementById('review').classList.remove('hidden');document.getElementById('review').scrollIntoView({behavior:'smooth'});});
-document.getElementById('backEdit').addEventListener('click',()=>{document.getElementById('review').classList.add('hidden');showStep(2);});
-document.getElementById('fecha').value=new Date().toISOString().slice(0,10);
+const SUPABASE_URL = 'https://fyqbfkeufppetftxtasg.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fJ2h2fpJazciKqSViW5Vww_pePPK9Ad';
+const STORAGE_BUCKET = 'documentos-centros-trabajo';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+let current = 0;
+const sections = [...document.querySelectorAll('.section')];
+const steps = [...document.querySelectorAll('.step')];
+const prev = document.getElementById('prevBtn');
+const next = document.getElementById('nextBtn');
+const sendBtn = document.getElementById('reviewBtn');
+const form = document.getElementById('furtForm');
+const statusBox = document.getElementById('sendStatus');
+
+function showStep(n) {
+  current = n;
+  sections.forEach((s, i) => s.classList.toggle('active', i === n));
+  steps.forEach((s, i) => s.classList.toggle('active', i === n));
+  prev.disabled = n === 0;
+  next.classList.toggle('hidden', n === 2);
+  sendBtn.classList.toggle('hidden', n !== 2);
+  document.getElementById('progressBar').style.width = ((n + 1) / 3 * 100) + '%';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function validateSection() {
+  const fields = [...sections[current].querySelectorAll('input,select,textarea')];
+  for (const f of fields) {
+    if (f.type === 'file' && f.required && !f.files.length) {
+      f.reportValidity();
+      return false;
+    }
+    if (f.required && f.type !== 'file' && !f.checkValidity()) {
+      f.reportValidity();
+      return false;
+    }
+  }
+  if (current === 2) {
+    const count = document.querySelectorAll('input[name="dias"]:checked').length;
+    if (count !== 5) {
+      alert('Selecciona exactamente 5 días.');
+      return false;
+    }
+    const inicio = form.elements.hora_inicio.value;
+    const fin = form.elements.hora_fin.value;
+    if (inicio && fin && fin <= inicio) {
+      alert('La hora de fin debe ser posterior a la hora de inicio.');
+      form.elements.hora_fin.focus();
+      return false;
+    }
+  }
+  return true;
+}
+
+next.addEventListener('click', () => {
+  if (validateSection()) showStep(Math.min(2, current + 1));
+});
+prev.addEventListener('click', () => showStep(Math.max(0, current - 1)));
+
+document.querySelectorAll('input[name="dias"]').forEach(x => x.addEventListener('change', () => {
+  const chosen = [...document.querySelectorAll('input[name="dias"]:checked')];
+  if (chosen.length > 5) x.checked = false;
+  document.getElementById('diasHelp').textContent =
+    'Seleccionados: ' + document.querySelectorAll('input[name="dias"]:checked').length + ' de 5.';
+}));
+
+function fileInput(name) {
+  return form.querySelector(`[name="${name}"]`);
+}
+
+function safeFileName(name) {
+  return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9._-]/g, '_').slice(-90);
+}
+
+async function uploadFile(inputName, folderId) {
+  const input = fileInput(inputName);
+  const file = input && input.files && input.files[0];
+  if (!file) return null;
+
+  const allowed = ['image/jpeg', 'image/png', 'application/pdf'];
+  if (!allowed.includes(file.type)) {
+    throw new Error(`El archivo "${file.name}" debe ser JPG, PNG o PDF.`);
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    throw new Error(`El archivo "${file.name}" supera el límite de 10 MB.`);
+  }
+
+  const path = `solicitudes/${folderId}/${inputName}_${Date.now()}_${safeFileName(file.name)}`;
+  const { error } = await db.storage.from(STORAGE_BUCKET).upload(path, file, {
+    contentType: file.type,
+    upsert: false
+  });
+  if (error) throw error;
+  return path;
+}
+
+async function submitRegistration() {
+  if (!validateSection()) return;
+
+  sendBtn.disabled = true;
+  prev.disabled = true;
+  statusBox.textContent = 'Enviando información y documentos. Esto puede tardar un momento…';
+
+  try {
+    const folderId = crypto.randomUUID();
+
+    const filePaths = {
+      fotografia_solicitante: await uploadFile('foto_solicitante', folderId),
+      ine_frente: await uploadFile('ine_frente', folderId),
+      ine_reverso: await uploadFile('ine_reverso', folderId),
+      fotografia_exterior_ct: await uploadFile('foto_exterior', folderId)
+    };
+
+    const selectedDays = [...document.querySelectorAll('input[name="dias"]:checked')].map(x => x.value);
+    const value = name => (form.elements[name]?.value || '').trim();
+
+    const payload = {
+      tipo_persona: form.querySelector('input[name="tipo_persona"]:checked')?.value || null,
+      nombre_centro_trabajo: value('nombre_ct'),
+      apellido_paterno_representante: value('apellido_paterno'),
+      apellido_materno_representante: value('apellido_materno'),
+      nombres_representante: value('nombres_representante'),
+      estado: value('estado'),
+      municipio: value('municipio'),
+      direccion: value('direccion_ct'),
+      telefono_contacto: value('telefono'),
+      correo_electronico: value('correo'),
+      clave_elector: value('clave_elector'),
+      fotografia_solicitante: filePaths.fotografia_solicitante,
+      ine_frente: filePaths.ine_frente,
+      ine_reverso: filePaths.ine_reverso,
+      fotografia_exterior_ct: filePaths.fotografia_exterior_ct,
+      descripcion_actividades: value('descripcion_actividades'),
+      habilidades: value('habilidades'),
+      dias_actividad: selectedDays,
+      hora_inicio: value('hora_inicio'),
+      hora_fin: value('hora_fin')
+    };
+
+    const { error } = await db.from('centros_trabajo').insert(payload);
+    if (error) throw error;
+
+    document.getElementById('resultTitle').textContent = '¡Registro enviado!';
+    document.getElementById('reviewContent').textContent =
+      'La información se guardó correctamente. El equipo administrador podrá revisar la solicitud y sus documentos.';
+    document.getElementById('review').classList.remove('hidden');
+    form.classList.add('hidden');
+    statusBox.textContent = '';
+    document.getElementById('review').scrollIntoView({behavior: 'smooth'});
+  } catch (error) {
+    console.error('Error al enviar registro:', error);
+    statusBox.textContent = 'No se pudo completar el envío: ' + (error.message || 'Error de conexión o permisos.') +
+      ' Si el problema continúa, compártele este mensaje al administrador de la plataforma.';
+    sendBtn.disabled = false;
+    prev.disabled = current === 0;
+  }
+}
+
+sendBtn.addEventListener('click', submitRegistration);
+document.getElementById('backEdit').addEventListener('click', () => {
+  document.getElementById('review').classList.add('hidden');
+  form.classList.remove('hidden');
+  showStep(2);
+});
+
+document.getElementById('fecha').value = new Date().toISOString().slice(0, 10);
 </script>
 </body>
 </html>
